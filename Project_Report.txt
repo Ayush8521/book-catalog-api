@@ -1,0 +1,44 @@
+Student Details
+
+ > Name: Ayush Tiwari
+ > Internship Domain: Backend Development (Node.js/Express)
+ > Organization: CODEXINTERN
+ > Task: Slab 1 - Project 2 (Book Catalog API)
+ > Date: November 29, 2025
+
+ 1. Project Overview
+      This project is a RESTful backend application designed to manage a library's book catalog. It allows users to perform standard CRUD (Create, Read, Update, Delete)
+      operations and includes specific functionality to search for books by title or author. The system is built using Node.js and the Express.js framework.
+
+2. Technical Specifications
+    Tech Stack Used:
+         > Runtime Environment: Node.js
+         > Framework: Express.js (for routing and server management)
+         > Middleware: Body-Parser (to handle JSON requests)
+         > Testing Tool: Postman
+
+
+Key Attributes: Each book record contains the following fields:
+         > id (Unique Identifier)
+         > title (String)
+         > author (String)
+         > genre (String)
+         > publicationYear (Number)
+         > availability (Boolean)
+
+3. Implementation Details & Logic:
+       A. Initialization The server is initialized using npm init and runs on port 3000. It utilizes body-parser to ensure that incoming POST and PUT requests with JSON payloads are correctly parsed and accessible via req.body
+
+B. Endpoint Logic:
+
+      >GET /books (Search & Retrieve): This endpoint serves a dual purpose. By default, it returns all books. However, it listens for query parameters (req.query). If a title or author parameter is detected, the code uses the JavaScript .filter() method to return only matching records. This fulfills the requirement to "allow searching for books by title or author".
+
+       > POST /books (Create): This endpoint accepts a JSON object. It performs validation to ensure mandatory fields (Title, Author) are present. A new ID is auto-generated based on the array length, and the object is pushed to the data array.
+
+
+       > PUT /books/:id (Update): This endpoint locates a specific book using the ID from the URL (req.params.id). It selectively updates only the fields provided in the request body, preserving the existing data for fields that were not mentioned.
+
+       > DELETE /books/:id (Delete): This endpoint identifies the index of the book in the array and removes it using the .splice() method, effectively deleting the record from the catalog.
+
+4. Conclusion:
+          The Book Catalog API successfully meets all requirements outlined in Slab 1 of the CODEXINTERN internship task list. It demonstrates a solid understanding of REST API architecture, HTTP methods, and data manipulation in a Node.js environment.
